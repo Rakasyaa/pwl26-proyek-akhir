@@ -8,17 +8,17 @@ Aplikasi web **full-stack** katalog, ulasan, dan daftar tonton (watchlist) film 
 
 | No | Nama Lengkap | NIM | Peran |
 |----|--------------|-----|-------|
-| 1 | Rakasya Yoga Surya Pratama | F1D02310022 | Full-Stack Developer (Backend API, Database SQL/Prisma, Frontend Vue 3) |
-
-*(Tambahkan anggota kelompok lain jika dikerjakan berkelompok maksimal 3 orang.)*
+| 1 | Rakasya Yoga Surya Pratama | F1D02310022 | Backend Core, Database SQL/Prisma, Keamanan OWASP, & Rilis/CI |
+| 2 | Aditya | F1D02310032 | Frontend Katalog Publik Vue 3, Komponen Poster, Filter & Responsif UI |
+| 3 | Anji Sohib Alawi | F1D02310105 | Fitur Autentikasi, Watchlist, Panel Admin, Pengujian & Dokumentasi |
 
 ---
 
 ## 2. Link Aplikasi (Rilis Produksi)
 
-- **Repository GitHub:** `https://github.com/<username>/pwl26-proyek-akhir`
-- **Frontend (Vercel / Netlify / Cloudflare Pages):** *(Isi setelah deploy)*
-- **Backend API (Railway / Render):** *(Isi setelah deploy)*
+- **Repository GitHub:** https://github.com/Rakasyaa/pwl26-proyek-akhir
+- **Frontend (Vercel):** https://pwl26-proyek-akhir.vercel.app/
+- **Backend API (Railway):** https://pwl26-proyek-akhir-production.up.railway.app/
 
 ---
 
@@ -156,7 +156,9 @@ pwl26-proyek-akhir/
 │   │   └── views/
 │   └── e2e/film-flow.spec.js   # Skenario E2E Playwright
 ├── docs/
-│   └── Laporan-pwl26-film.md   # Draft laporan proyek 9 bagian (export ke Laporan-pwl26-film.pdf)
+│   ├── Laporan-pwl26-film.docx # Laporan proyek akhir format Word (.docx)
+│   ├── Laporan-pwl26-film.pdf  # Laporan proyek akhir format PDF (sesuai ketentuan EAS)
+│   └── Laporan-pwl26-film.md   # Versi markdown laporan proyek 9 bagian
 └── .github/workflows/ci.yml    # Pipeline CI GitHub Actions
 ```
 
@@ -164,14 +166,18 @@ pwl26-proyek-akhir/
 
 ## 7. Pembagian Tugas
 
-| Anggota | NIM | Tanggung Jawab |
-|---------|-----|----------------|
-| Rakasya Yoga Surya Pratama | F1D02310022 | Perancangan ERD & SQL (`pwl26_film.sql`), Backend REST API (Auth JWT, RBAC, Film, Genre, Ulasan transaksi, Watchlist, Keamanan OWASP), Unduh & Integrasi Poster Film, Frontend Vue 3 (10 halaman + Router Guard), Pengujian Vitest/Supertest & CI |
+| No | Anggota | NIM | Tanggung Jawab |
+|----|---------|-----|----------------|
+| 1 | Rakasya Yoga Surya Pratama | F1D02310022 | Perancangan ERD & SQL (`pwl26_film.sql`, `schema.prisma`, `seed.js`), Backend REST API inti (`auth`, `film`, `ulasan` transaksi `prisma.$transaction`, validasi Joi, `errorHandler`, keamanan OWASP Helmet/CORS/RateLimit), deployment produksi (Vercel & Railway), dan konfigurasi CI GitHub Actions |
+| 2 | Aditya | F1D02310032 | Pengembangan halaman publik Frontend Vue 3 (`HomeView`, `FilmView` pencarian/filter/sortir, `DetailFilmView`, `GenreView`, `TentangView`, `NotFoundView`), integrasi aset poster lokal & komponen UI (`FilmCard`, `PosterImage`, `StateMessage`), serta tata letak responsif & aksesibilitas CSS |
+| 3 | Anji Sohib Alawi | F1D02310105 | Pengembangan halaman autentikasi & terproteksi (`LoginView`, `RegisterView`, `WatchlistView`, `AdminFilmView`), state autentikasi & Router Navigation Guard (`requiresAuth`, `requiresAdmin`, `guestOnly`), endpoint `watchlist` & CRUD `genre` admin, pengujian otomatis (Vitest/Supertest & skenario E2E Playwright), serta dokumentasi laporan |
 
 ---
 
 ## 8. Deklarasi Penggunaan AI
 
-AI digunakan secara transparan sebagai asisten pemrograman dan belajar dalam pengerjaan proyek ini:
-- **Bagian yang dibantu AI:** Penyusunan struktur boilerplate Express + Prisma 6 tabel, pembuatan skrip unduh poster film MCU dari Wikimedia, penulisan variasi komponen halaman Vue 3 (filter, panel admin, watchlist), penyusunan file SQL seed + contoh query, serta contoh pengujian unit/regresi keamanan Vitest & Supertest.
-- **Cara pemeriksaan dan verifikasi:** Seluruh endpoint, logika transaksi `prisma.$transaction`, validasi Joi, proteksi role (`butuhRole`), konfigurasi CORS/Helmet, dan tampilan halaman Vue diperiksa satu per satu secara manual, diuji menggunakan `npm test` dan `npm run build`, serta dipahami alurnya untuk persiapan demonstrasi dan wawancara kode.
+AI digunakan secara transparan sebagai alat bantu belajar dan pengembangan dalam pengerjaan proyek ini:
+- **Rakasya Yoga Surya Pratama (`F1D02310022`):** Menggunakan AI sebagai referensi penyusunan struktur awal Express 5 + Prisma 7 (`@prisma/adapter-mariadb`), konfigurasi transaksi `prisma.$transaction`, penyusunan file SQL seed & query, serta debugging konfigurasi environment rilis Vercel/Railway.
+- **Aditya (`F1D02310032`):** Menggunakan AI untuk membantu pembuatan skrip pengunduhan poster resmi MCU, eksplorasi tata letak grid responsif CSS (`aspect-ratio: 2/3`), dan penyempurnaan komponen filter katalog Vue 3.
+- **Anji Sohib Alawi (`F1D02310105`):** Menggunakan AI untuk referensi penulisan kasus uji unit/regresi keamanan Vitest & Supertest, skenario awal E2E Playwright, serta pengecekan struktur dan tata bahasa laporan proyek.
+- **Cara pemeriksaan dan verifikasi:** Seluruh endpoint, logika transaksi database, validasi Joi, proteksi role (`butuhRole`), konfigurasi CORS/Helmet, dan seluruh halaman Vue diperiksa satu per satu secara manual, diuji melalui `npm test` (14/14 kasus uji lulus), `npm run build`, serta pipeline GitHub Actions CI yang berstatus lulus (*passed*), dan dipahami alurnya oleh masing-masing anggota untuk demonstrasi dan wawancara kode.
