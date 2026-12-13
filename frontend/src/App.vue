@@ -23,7 +23,12 @@ function keluar() {
     <header class="site-header">
       <div class="container header-inner">
         <RouterLink class="brand" to="/">
-          <span class="brand-mark" aria-hidden="true">M</span>
+          <img
+            class="brand-mark"
+            src="/logo/logo.png"
+            alt=""
+            aria-hidden="true"
+          />
           <span>
             <strong>MARVEL</strong>
             <small>CINEMATIC UNIVERSE</small>
@@ -34,16 +39,24 @@ function keluar() {
           <RouterLink to="/" exact-active-class="active">Beranda</RouterLink>
           <RouterLink to="/film" active-class="active">Daftar Film</RouterLink>
           <RouterLink to="/genre" active-class="active">Genre</RouterLink>
-          <RouterLink v-if="isLoggedIn" to="/watchlist" active-class="active">Watchlist</RouterLink>
-          <RouterLink v-if="isAdmin" to="/admin/film" active-class="active">Kelola Film</RouterLink>
+          <RouterLink v-if="isLoggedIn" to="/watchlist" active-class="active"
+            >Watchlist</RouterLink
+          >
+          <RouterLink v-if="isAdmin" to="/admin/film" active-class="active"
+            >Kelola Film</RouterLink
+          >
           <RouterLink to="/tentang" active-class="active">Tentang</RouterLink>
 
           <template v-if="isLoggedIn">
             <span class="nav-user">
               <span>{{ state.user?.nama?.split(" ")[0] }}</span>
-              <span class="role-pill" :class="{ admin: isAdmin }">{{ state.user?.role }}</span>
+              <span class="role-pill" :class="{ admin: isAdmin }">{{
+                state.user?.role
+              }}</span>
             </span>
-            <button type="button" class="nav-btn" @click="keluar">Keluar</button>
+            <button type="button" class="nav-btn" @click="keluar">
+              Keluar
+            </button>
           </template>
           <template v-else>
             <RouterLink to="/login" active-class="active">Login</RouterLink>
@@ -60,7 +73,7 @@ function keluar() {
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>MCU FILM CATALOG • FULL-STACK</span>
-        <span>Rakasya Yoga Surya Pratama • F1D02310022</span>
+        <span>2026</span>
         <span>EAS Pemrograman Web Lanjut • Universitas Mataram</span>
       </div>
     </footer>

@@ -57,8 +57,16 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(circle at 88% 0%, rgba(127, 29, 29, 0.32) 0, transparent 32%),
-    radial-gradient(circle at 12% 100%, rgba(127, 29, 29, 0.16) 0, transparent 34%),
+    radial-gradient(
+      circle at 88% 0%,
+      rgba(127, 29, 29, 0.32) 0,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 12% 100%,
+      rgba(127, 29, 29, 0.16) 0,
+      transparent 34%
+    ),
     #090b10;
 }
 
@@ -93,16 +101,10 @@ textarea:focus-visible {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
   width: 40px;
   height: 40px;
-  border: 2px solid #fff;
-  color: #fff;
-  background: var(--accent);
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 27px;
-  line-height: 1;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .brand strong,
@@ -804,14 +806,16 @@ h1 span {
   display: grid;
   place-items: center;
   min-height: 290px;
+  padding: 22px;
   border-radius: 14px;
-  background: linear-gradient(145deg, #e62429, #991b1b);
+  /* background: linear-gradient(145deg, #e62429, #991b1b); */
 }
 
-.about-badge span {
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 140px;
-  color: #fff;
+.about-badge img {
+  width: min(220px, 100%);
+  height: 220px;
+  border-radius: 24px;
+  object-fit: contain;
 }
 
 .identity-row {

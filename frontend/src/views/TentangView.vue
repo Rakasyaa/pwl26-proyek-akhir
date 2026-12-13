@@ -19,7 +19,9 @@ onMounted(async () => {
 
 <template>
   <section class="about-layout">
-    <div class="about-badge" aria-label="Logo Marvel"><span>M</span></div>
+    <div class="about-badge" aria-label="Logo MCU Film Catalog">
+      <img src="/logo/logo.png" alt="Logo MCU Film Catalog" />
+    </div>
 
     <div class="panel">
       <p class="kicker">Tentang Proyek Akhir</p>
