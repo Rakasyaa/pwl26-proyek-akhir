@@ -35,10 +35,6 @@ onMounted(async () => {
 
       <div>
         <div class="identity-row">
-          <span>NIM</span>
-          <strong>F1D02310022</strong>
-        </div>
-        <div class="identity-row">
           <span>Tema Proyek</span>
           <strong>Katalog &amp; Ulasan Film MCU dengan Poster</strong>
         </div>
