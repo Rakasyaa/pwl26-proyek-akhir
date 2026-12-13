@@ -6,7 +6,7 @@ export const skemaRegister = Joi.object({
     "string.min": "Nama minimal 2 karakter",
     "any.required": "Nama wajib diisi",
   }),
-  email: Joi.string().trim().lowercase().email().max(100).required().messages({
+  email: Joi.string().trim().lowercase().email({ tlds: false }).max(100).required().messages({
     "string.email": "Format email tidak valid",
     "any.required": "Email wajib diisi",
   }),
@@ -17,7 +17,7 @@ export const skemaRegister = Joi.object({
 });
 
 export const skemaLogin = Joi.object({
-  email: Joi.string().trim().lowercase().email().required().messages({
+  email: Joi.string().trim().lowercase().email({ tlds: false }).required().messages({
     "string.email": "Format email tidak valid",
     "any.required": "Email wajib diisi",
   }),
