@@ -39,6 +39,7 @@ function onError() {
     :src="resolvedSrc"
     :alt="alt"
     :loading="loading"
+    decoding="async"
     @error="onError"
   />
   <div v-else class="poster-fallback" role="img" :aria-label="alt">

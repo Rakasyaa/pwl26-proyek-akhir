@@ -368,6 +368,20 @@ h1 span {
   background: var(--surface);
 }
 
+.toolbar-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.filter-status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .field {
   display: flex;
   flex-direction: column;

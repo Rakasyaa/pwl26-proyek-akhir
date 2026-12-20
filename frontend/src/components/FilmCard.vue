@@ -9,7 +9,11 @@ defineProps({
 
 <template>
   <article class="film-card">
-    <RouterLink :to="`/film/${film.id}`" class="poster-frame">
+    <RouterLink
+      :to="`/film/${film.id}`"
+      class="poster-frame"
+      :aria-label="`Lihat detail ${film.judul}`"
+    >
       <PosterImage :src="film.posterUrl" :alt="`Poster film ${film.judul}`" />
       <span class="poster-badge">{{ film.fase }}</span>
       <span class="poster-rating">★ {{ Number(film.ratingRata || 0).toFixed(1) }}</span>

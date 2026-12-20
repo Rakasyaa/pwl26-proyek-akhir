@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "../services/api";
 import FilmCard from "../components/FilmCard.vue";
@@ -19,6 +19,9 @@ const sort = ref("tahun_asc");
 const forbiddenBanner = ref(route.query.forbidden === "1");
 
 const daftarFase = ["Phase One", "Phase Two", "Phase Three", "Phase Four", "Phase Five"];
+const jumlahFilterAktif = computed(
+  () => Number(Boolean(q.value.trim())) + Number(Boolean(genreId.value)) + Number(Boolean(fase.value)) + Number(sort.value !== "tahun_asc"),
+);
 
 async function muatGenre() {
   try {
@@ -119,6 +122,20 @@ onMounted(async () => {
           <option value="rating_desc">Rating Tertinggi</option>
           <option value="judul_asc">Judul A–Z</option>
         </select>
+      </div>
+
+      <div class="toolbar-actions">
+        <span class="filter-status">
+          {{ jumlahFilterAktif ? `${jumlahFilterAktif} filter aktif` : "Belum ada filter" }}
+        </span>
+        <button
+          type="button"
+          class="button button-secondary button-sm"
+          :disabled="jumlahFilterAktif === 0"
+          @click="resetFilter"
+        >
+          Reset Filter
+        </button>
       </div>
     </div>
 
