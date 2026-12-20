@@ -151,7 +151,7 @@ onMounted(muatDetail);
                 {{ g.nama }}
               </RouterLink>
             </div>
-            <p style="color: #cbd5e1; line-height: 1.75; margin: 0">{{ film.sinopsis }}</p>
+            <p style="color: var(--text-secondary); line-height: 1.75; margin: 0">{{ film.sinopsis }}</p>
 
             <div class="detail-grid">
               <div class="detail-item">
@@ -240,7 +240,7 @@ onMounted(muatDetail);
                   </button>
                 </div>
               </div>
-              <p style="margin: 0; color: #cbd5e1; line-height: 1.6; font-size: 14px">{{ u.komentar }}</p>
+              <p style="margin: 0; color: var(--text-secondary); line-height: 1.6; font-size: 14px">{{ u.komentar }}</p>
             </article>
           </div>
         </div>

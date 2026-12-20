@@ -26,7 +26,7 @@ onMounted(async () => {
     <div class="panel">
       <p class="kicker">Tentang Proyek Akhir</p>
       <h1 style="font-size: 62px; margin: 6px 0 14px">MCU Film Catalog</h1>
-      <p style="color: #cbd5e1; line-height: 1.7; margin: 0 0 18px">
+      <p style="color: var(--text-secondary); line-height: 1.7; margin: 0 0 18px">
         Pengembangan full-stack dari tugas-tugas Pemrograman Web Lanjut (PWL):
         menggabungkan backend Express 5 + Prisma ORM + MySQL + Autentikasi JWT
         &amp; Keamanan OWASP dengan frontend Vue 3 + Vue Router bertema Marvel

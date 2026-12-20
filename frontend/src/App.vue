@@ -1,10 +1,12 @@
 <script setup>
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import { RouterLink, RouterView, useRouter } from "vue-router";
 import { useAuth } from "./stores/auth";
 
 const router = useRouter();
 const { state, isLoggedIn, isAdmin, logout, sinkronProfil } = useAuth();
+const tema = ref(localStorage.getItem("pwl_theme") === "light" ? "light" : "dark");
+document.documentElement.dataset.theme = tema.value;
 
 onMounted(() => {
   if (state.token) {
@@ -15,6 +17,12 @@ onMounted(() => {
 function keluar() {
   logout();
   router.push("/login");
+}
+
+function gantiTema() {
+  tema.value = tema.value === "dark" ? "light" : "dark";
+  localStorage.setItem("pwl_theme", tema.value);
+  document.documentElement.dataset.theme = tema.value;
 }
 </script>
 
@@ -62,6 +70,15 @@ function keluar() {
             <RouterLink to="/login" active-class="active">Login</RouterLink>
             <RouterLink to="/register" active-class="active">Daftar</RouterLink>
           </template>
+          <button
+            type="button"
+            class="nav-btn theme-toggle"
+            :aria-label="tema === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
+            @click="gantiTema"
+          >
+            <span aria-hidden="true">{{ tema === "dark" ? "☀" : "☾" }}</span>
+            <span>{{ tema === "dark" ? "Mode terang" : "Mode gelap" }}</span>
+          </button>
         </nav>
       </div>
     </header>

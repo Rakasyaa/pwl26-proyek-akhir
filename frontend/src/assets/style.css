@@ -6,6 +6,11 @@
   font-family: "Inter", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  color-scheme: dark;
+  --page-bg: #090b10;
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --link: #f87171;
   --accent: #e62429;
   --accent-hover: #ff353b;
   --surface: #11141b;
@@ -843,6 +848,173 @@ h1 span {
 
 .identity-row span {
   color: var(--muted);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  color: var(--text);
+  background: var(--page-bg);
+  --page-bg: #f4f6f9;
+  --text: #1f2937;
+  --text-secondary: #475569;
+  --link: #b91c1c;
+  --surface: #ffffff;
+  --surface-alt: #f1f3f5;
+  --border: #d7dce5;
+  --muted: #64748b;
+}
+
+html[data-theme="light"] body {
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] .app-shell {
+  background:
+    radial-gradient(circle at 88% 0%, rgba(220, 38, 38, 0.08) 0, transparent 32%),
+    radial-gradient(circle at 12% 100%, rgba(220, 38, 38, 0.05) 0, transparent 34%),
+    var(--page-bg);
+}
+
+html[data-theme="light"] .site-header {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="light"] .main-nav a,
+html[data-theme="light"] .nav-btn {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .main-nav a:hover,
+html[data-theme="light"] .main-nav a.active,
+html[data-theme="light"] .nav-btn:hover {
+  color: #fff;
+}
+
+html[data-theme="light"] .nav-user {
+  color: var(--text);
+}
+
+html[data-theme="light"] .site-footer {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+html[data-theme="light"] .lead,
+html[data-theme="light"] .field label,
+html[data-theme="light"] .button-secondary,
+html[data-theme="light"] .back-link,
+html[data-theme="light"] .tag,
+html[data-theme="light"] .data-table th {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .button-secondary {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .button-secondary:hover:not(:disabled) {
+  background: #e5e7eb;
+  border-color: #b8c0cc;
+}
+
+html[data-theme="light"] .toolbar,
+html[data-theme="light"] .film-card,
+html[data-theme="light"] .genre-card,
+html[data-theme="light"] .table-wrap,
+html[data-theme="light"] .watchlist-card {
+  background: var(--surface);
+}
+
+html[data-theme="light"] .input,
+html[data-theme="light"] .select,
+html[data-theme="light"] .textarea,
+html[data-theme="light"] .checkbox-pill {
+  border-color: var(--border);
+  background: #fff;
+  color: var(--text);
+}
+
+html[data-theme="light"] .poster-frame {
+  background: #e5e7eb;
+}
+
+html[data-theme="light"] .poster-fallback {
+  background: linear-gradient(145deg, #fee2e2, #f3f4f6);
+  color: #991b1b;
+}
+
+html[data-theme="light"] .tag {
+  border-color: #e2e8f0;
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .detail-link {
+  color: var(--link);
+}
+
+html[data-theme="light"] .panel {
+  background: linear-gradient(145deg, #fff, #f8fafc);
+}
+
+html[data-theme="light"] .detail-poster,
+html[data-theme="light"] .detail-grid,
+html[data-theme="light"] .detail-item {
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .review-card {
+  border-color: var(--border);
+  background: #f8fafc;
+}
+
+html[data-theme="light"] .alert-error {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+html[data-theme="light"] .alert-success {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+html[data-theme="light"] .alert-info {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+html[data-theme="light"] .field-error {
+  color: #b91c1c;
+}
+
+html[data-theme="light"] .data-table th {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .thumb-poster,
+html[data-theme="light"] .watchlist-poster {
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .state-box {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+html[data-theme="light"] .spinner {
+  border-color: #d1d5db;
+}
+
+html[data-theme="light"] .identity-row {
+  border-color: var(--border);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
 }
 
 @media (max-width: 860px) {

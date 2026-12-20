@@ -101,7 +101,7 @@ async function submitLogin() {
 
       <p style="margin: 18px 0 0; font-size: 14px; color: var(--muted)">
         Belum punya akun?
-        <RouterLink to="/register" style="color: #f87171; font-weight: 600">Daftar di sini</RouterLink>
+        <RouterLink to="/register" style="color: var(--link); font-weight: 600">Daftar di sini</RouterLink>
       </p>
     </div>
   </section>
